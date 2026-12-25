@@ -3,6 +3,7 @@
 if("serviceWorker" in navigator)addEventListener("load",async()=>{
   try{
     await navigator.serviceWorker.register("sw.js",{updateViaCache:"none"});
-    const on=(await navigator.serviceWorker.ready).active;if(!(navigator.connection&&navigator.connection.saveData))on.postMessage("save-clips");
+    const box=navigator.serviceWorker,reg=await box.ready;if(navigator.connection&&navigator.connection.saveData)return;
+    const ask=()=>(box.controller||reg.active).postMessage("save-clips");box.addEventListener("message",e=>{if(e.data=="more")ask()});box.addEventListener("controllerchange",ask);ask();
   }catch(e){}
 });
