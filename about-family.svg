@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="A father and his little girl sit on a rug, building the word cat with letter blocks">
+<g stroke-linecap="round" stroke-linejoin="round">
+<rect width="480" height="320" rx="24" fill="#fff3d6"/>
+<path d="M0 232H480V296a24 24 0 0 1-24 24H24a24 24 0 0 1-24-24z" fill="#f2d3a0"/>
+<rect x="196" y="28" width="96" height="88" rx="10" fill="#bfe6f7" stroke="#fff" stroke-width="8"/>
+<circle cx="266" cy="54" r="12" fill="#ffc93c"/><path d="M200 112q22-30 46-8 20-20 42 8z" fill="#8fd07a"/><path d="M244 30V114M198 72H290" stroke="#fff" stroke-width="5"/>
+<ellipse cx="240" cy="272" rx="212" ry="36" fill="#7cc6c0"/><ellipse cx="240" cy="272" rx="188" ry="28" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 12"/>
+<path d="M92 262q-6-28 30-32h52q34 2 40 26 2 14-14 14H108q-14 0-16-8z" fill="#2f4b8f"/>
+<path d="M150 252q34-10 60 8" stroke="#24396e" stroke-width="4" fill="none"/>
+<ellipse cx="216" cy="264" rx="17" ry="10" fill="#fff"/>
+<path d="M106 240q-6-76 38-80 46 2 42 80z" fill="#3f9b6d"/>
+<rect x="135" y="142" width="20" height="26" rx="9" fill="#c98d62"/>
+<path d="M116 178q-20 30-4 60" stroke="#348259" stroke-width="20" fill="none"/><circle cx="114" cy="240" r="10" fill="#d99c70"/>
+<path d="M174 178q22 14 34 38" stroke="#348259" stroke-width="19" fill="none"/><circle cx="212" cy="221" r="10" fill="#d99c70"/>
+<circle cx="110" cy="112" r="9" fill="#d99c70"/><circle cx="182" cy="112" r="9" fill="#d99c70"/>
+<ellipse cx="146" cy="110" rx="36" ry="39" fill="#d99c70"/>
+<path d="M109 106q-6-48 38-48 42 0 37 48-8-6-10-20-26 6-48-6-6 16-17 26z" fill="#33241f"/>
+<circle cx="136" cy="110" r="4" fill="#2b2230"/><circle cx="163" cy="110" r="4" fill="#2b2230"/>
+<path d="M130 98q6-5 12-2M157 96q6-3 12 2" stroke="#33241f" stroke-width="2.5" fill="none"/>
+<path d="M151 112q5 7-2 8" stroke="#b97a50" stroke-width="3" fill="none"/>
+<path d="M135 126q14 17 28 0z" fill="#fff" stroke="#8a4b35" stroke-width="3"/>
+<path d="M390 264q6-24-24-26h-34q-28 2-32 18 0 12 12 12h66q10 0 12-4z" fill="#d99c70"/>
+<ellipse cx="300" cy="263" rx="14" ry="9" fill="#e4567c"/>
+<path d="M314 250q2-54 34-56 36 2 40 56-36 14-74 0z" fill="#f47a9a"/>
+<path d="M318 238q34 10 67 0" stroke="#fff" stroke-width="4" fill="none" stroke-dasharray="1 9"/>
+<path d="M328 208q-18 4-32 18" stroke="#d99c70" stroke-width="12" fill="none"/><circle cx="294" cy="228" r="8" fill="#d99c70"/>
+<path d="M370 207q40-4 54-44" stroke="#d99c70" stroke-width="12" fill="none"/><circle cx="425" cy="160" r="8" fill="#d99c70"/>
+<rect x="340" y="186" width="17" height="20" rx="7" fill="#c98d62"/><path d="M334 204q14 10 30 0" fill="#ffd9e3"/>
+<path d="M310 142q-26 4-22 34 16 2 26-18zM386 142q26 4 20 34-16 2-24-18z" fill="#33241f"/>
+<ellipse cx="348" cy="156" rx="35" ry="36" fill="#d99c70"/>
+<path d="M312 158q-6-48 36-48t36 48q-10-6-14-22-24 8-42 0-6 16-16 22z" fill="#33241f"/>
+<circle cx="311" cy="144" r="7" fill="#ffc93c"/><circle cx="386" cy="144" r="7" fill="#ffc93c"/>
+<circle cx="334" cy="159" r="4" fill="#2b2230"/><circle cx="360" cy="159" r="4" fill="#2b2230"/>
+<circle cx="325" cy="170" r="6" fill="#f08d7c" opacity=".55"/><circle cx="370" cy="170" r="6" fill="#f08d7c" opacity=".55"/>
+<path d="M336 172q12 15 24 0z" fill="#fff" stroke="#8a4b35" stroke-width="3"/>
+<g font-family="Andika,'Comic Sans MS',Verdana,sans-serif" font-size="27" font-weight="700" text-anchor="middle">
+<rect x="203" y="240" width="38" height="38" rx="7" fill="#d0342c"/><rect x="244" y="240" width="38" height="38" rx="7" fill="#ffc93c"/><rect x="408" y="116" width="38" height="38" rx="7" fill="#2f7fd0" transform="rotate(12 427 135)"/>
+<text x="222" y="267" fill="#fff">c</text><text x="263" y="267" fill="#4a3410">a</text><text x="427" y="144" fill="#fff" transform="rotate(12 427 135)">t</text></g>
+<path d="M60 90l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc93c"/><path d="M440 50l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z" fill="#ffc93c"/>
+<path d="M322 60c-6-9-19-2-13 8l13 12 13-12c6-10-7-17-13-8z" fill="#f47a9a"/>
+</g></svg>
