@@ -10,6 +10,7 @@ The spoken words and sentences were made by AI, not recorded from a person:
 
 - Sentences: [Chatterbox](https://github.com/resemble-ai/chatterbox) by Resemble AI, its own default voice (MIT). Slowed a little and volume-matched.
 - Single words and short phrases: [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), voice bf_isabella (Apache 2.0).
+- The four voices in Talk with Pip: [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) by the Qwen team (Apache 2.0). A few lines were slowed a little, and all were volume-matched.
 
 All 44 letter sounds were cut from whole words spoken by **Vealhurl**, who shared them on Wikimedia Commons through Lingua Libre. Clips cut from CC BY-SA 4.0 recordings are shared under CC BY-SA 4.0 too.
 

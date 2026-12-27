@@ -1,0 +1,23 @@
+/* Android TV only: tv.js puts "tv" on the page. --ex and --ey are the margins that app.js keeps free at the edges. */
+/* a highlight that can be seen from the sofa */
+.tv button:focus,.tv [tabindex]:focus,.tv input:focus{outline:7px solid var(--ink);outline-offset:4px}
+.tv button:focus{scale:1.07}.tv .hold:focus{scale:1}.tv .dark button:focus,.tv .dark~* button:focus{outline-color:#ffc93c}
+.tv .trace:focus,.tv .trail:focus{outline:7px solid var(--ink);outline-offset:-2px;border-radius:28px}
+.tv .maze svg:focus{border-radius:28px}
+.tv .sheet canvas:focus{outline:none}
+.tv button{transition:scale .12s}
+/* the backgrounds still fill the whole screen */
+.tv .view,.tv .tbg,.tv .gloom{inset:calc(-1*var(--ey)) calc(-1*var(--ex));width:auto;height:auto}
+.tv .tbg{width:calc(100% + 2*var(--ex));height:calc(100% + 2*var(--ey))}
+.tv .stage{overflow:visible}
+.tv .rail{left:calc(-1*var(--ex));right:calc(-1*var(--ex))}
+.tv .awning{left:calc(-1*var(--ex));right:calc(-1*var(--ex));top:calc(-1*var(--ey));height:calc(34px + var(--ey))}
+.tv .gloom{background:radial-gradient(circle 92px at calc(var(--x) + var(--ex)) calc(var(--y) + var(--ey)),#ffe9a830 0 60%,#101735 100%)}
+.tv .side .bank,.tv .side.town .bank{top:calc(-1*var(--ey));bottom:calc(-1*var(--ey));width:calc(16% + var(--ex))}
+.tv .bank.b0{left:calc(-1*var(--ex))}.tv .bank.b1{right:calc(-1*var(--ex))}
+/* moving the picture needs a finger: with the remote it follows the pointer */
+.tv .paint.pan{display:none}
+/* in lists that scroll, the highlight goes inside the card, so the edge of the list cannot cut it off */
+.tv .parent:not(.way) button:focus,.tv .shelf button:focus,.tv .mygarden button:focus,.tv .jump button:focus{outline-offset:-7px;scale:1}
+.tv .parent,.tv .shelf,.tv .mygarden{scrollbar-width:none}.tv .parent::-webkit-scrollbar,.tv .shelf::-webkit-scrollbar,.tv .mygarden::-webkit-scrollbar{display:none}
+.tv .pad,.tv .obj{border-radius:24px}

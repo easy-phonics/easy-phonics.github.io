@@ -37,7 +37,7 @@ S:[56,["M46 26Q42 14 28 14Q10 14 10 30Q10 44 28 47Q48 50 48 64Q48 80 28 80Q12 80
 U:[60,["M12 14V58Q12 80 30 80Q48 80 48 58V14"]],V:[58,["M7 14L29 80L51 14"]],W:[84,["M7 14L24 80L42 24L60 80L77 14"]],
 X:[56,["M9 14L47 80","M47 14L9 80"]],Y:[56,["M8 14L28 46","M48 14L28 46V80"]],Z:[54,["M9 14H45L9 80H45"]],
 ".":[18,["M9 80v.1"]],",":[18,["M10 78l-3 12"]],"!":[22,["M11 14V58M11 80v.1"]]};
-G["_"]=[30,["M6 84H24"]];G[" "]=[22,[]];
+G["_"]=[30,["M6 84H24"]];G["'"]=[20,["M11 12L8 26"]];G["?"]=[48,["M8 30Q9 14 24 14Q40 14 40 28Q40 40 24 46V58","M24 80v.1"]];G[" "]=[22,[]];
 /* spellings with more than one letter are joined into one shape */
 const moveBy=(d,dx)=>d.replace(/([A-Za-z])([^A-Za-z]*)/g,(m,k,a)=>{const n=(a.match(/-?\d*\.?\d+/g)||[]).map(Number);
   return"MLTQC".includes(k)?k+n.map((v,i)=>i%2?v:v+dx).join(" "):k=="H"?k+n.map(v=>v+dx).join(" "):k=="A"?k+n.map((v,i)=>i%7==5?v+dx:v).join(" "):m});
@@ -88,7 +88,7 @@ ISLANDS.forEach((l,i)=>{if(i){NAMES["g"+(i+1)]="games";NAMES["r"+(i+1)]="I can r
 
 /* ---------- Saved on this device only ---------- */
 const KEY="easy-phonics-1";
-const fresh=()=>({done:[],log:{},open:false,found:{},garden:[],name:"",sound:true,fx:true,known:{},check:0,fams:{},miss:{},pairs:{},today:"",treasure:[],paths:{}});
+const fresh=()=>({done:[],log:{},open:false,found:{},garden:[],name:"",sound:true,fx:true,known:{},check:0,fams:{},miss:{},pairs:{},today:"",treasure:[],paths:{},talks:{}});
 let save=fresh();
 try{save=Object.assign(save,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
@@ -107,8 +107,9 @@ const recorded={};
 const TURNS={"p-done":6,"p-read":3,"pip-hello":3},turn={};
 "i-path i-hear i-trace i-which i-has i-read i-letters i-join i-find i-build i-story i-match i-miss i-play i-match2 i-snap i-maze i-ljig i-pop i-jig i-pick i-trail i-scene i-scene2 i-caps i-hugs i-garden i-feed i-twin i-colour i-name i-book i-same pip-hop pip-did pip-yum".split(" ").forEach(k=>TURNS[k]=2);
 const say1=k=>{if(!TURNS[k])return k;turn[k]=turn[k]==null?Math.random()*TURNS[k]|0:(turn[k]+1)%TURNS[k];return k+"-"+(turn[k]+1)};
+const clipOf=k=>`audio/${say1(k)}.mp3`;
 function play(...list){ list=list.filter(Boolean);if(!save.sound){hush();list.filter(k=>k.startsWith("w-")).slice(-1).forEach(moveFor);return} // "w-cat" is a clip; "@s" is a recorded letter sound
-  queue=list.map(k=>k[0]=="@"?[recorded[saysOf(k.slice(1))],k]:[`audio/${say1(k)}.mp3`,k]).filter(x=>x[0]);step(++ticket);
+  queue=list.map(k=>k[0]=="@"?[recorded[saysOf(k.slice(1))],k]:[clipOf(k),k]).filter(x=>x[0]);step(++ticket);
 }
 const always=(...l)=>{const k=save.sound;save.sound=true;play(...l);save.sound=k}; // for the parent page
 function step(t){
@@ -140,12 +141,14 @@ function findRecordings(){
 /* ---------- Layout: 360-wide design, scaled to any portrait screen ---------- */
 let scale=1,redraw=null;
 function fit(){
-  const w=innerWidth,h=innerHeight,c=document.documentElement.classList,has=x=>app.classList.contains(x),page=has("page"),roomy=page||has("full")||has("gal"),land=roomy&&w>h,side=!roomy&&w>h*1.05;
+  // some TVs cut off the edges of the picture, so on a TV the buttons stay inside a margin
+  const talk=app.classList.contains("talk"),mx=TV&&!talk?Math.round(innerWidth*.0375):0,my=TV&&!talk?Math.round(innerHeight*.039):0,w=innerWidth-2*mx,h=innerHeight-2*my,c=document.documentElement.classList,has=x=>app.classList.contains(x),page=has("page"),roomy=page||has("full")||has("gal"),land=roomy&&w>h,side=!roomy&&!talk&&w>h*1.05;
   // page: home, path, lists. full and gal: colouring. Everything else is a lesson: one column when upright, side bars when the screen lies on its side.
-  scale=page?land?Math.min(w/620,h/400,1.7):Math.min(w/360,h/620,1.7):roomy?land?Math.min(w/640,h/360,1.3):Math.min(w/360,h/560,1.3):side?Math.min(w/680,h/478):Math.min(w/360,h/690);
+  // talk: the cartoon fills the whole screen and has its own layout.
+  scale=talk?Math.max(1,Math.min(w/1280,h/720)):page?land?Math.min(w/620,h/400,1.7):Math.min(w/360,h/620,1.7):roomy?land?Math.min(w/640,h/360,1.3):Math.min(w/360,h/560,1.3):side?Math.min(w/680,h/478):Math.min(w/360,h/690);
   c.toggle("land",land);app.classList.toggle("side",side);
-  const aw=roomy||has("town")?w/scale:Math.min(w/scale,side?860:480);
-  app.style.width=aw+"px";app.style.height=h/scale+"px";app.style.left=(w-aw*scale)/2+"px";app.style.transform=`scale(${scale})`;
+  const aw=roomy||talk||has("town")?w/scale:Math.min(w/scale,side?860:480);
+  app.style.width=aw+"px";app.style.height=h/scale+"px";app.style.left=mx+(w-aw*scale)/2+"px";app.style.top=my+"px";app.style.setProperty("--ex",(mx+(w-aw*scale)/2)/scale+"px");app.style.setProperty("--ey",my/scale+"px");app.style.transform=`scale(${scale})`;
 }
 function dress(c){app.className=c;fit()}
 addEventListener("resize",()=>{fit();if(redraw)redraw()});
@@ -210,7 +213,7 @@ function tracer(svg,inks,o){
   svg.onpointerdown=e=>{held=true;svg.setPointerCapture(e.pointerId);near(e)};
   svg.onpointermove=e=>{const l=e.getCoalescedEvents?e.getCoalescedEvents():[];(l.length?l:[e]).forEach(near)};
   svg.onpointerup=svg.onpointercancel=()=>held=false;
-  svg.onkeydown=e=>{if(e.key=="ArrowRight"&&k<inks.length){e.preventDefault();to(Math.min(pts.length-1,pos+6))}};
+  svg.onkeydown=e=>{if((e.key=="ArrowRight"||TV&&(e.key=="Enter"||e.key=="ArrowDown"))&&k<inks.length){e.preventDefault();to(Math.min(pts.length-1,pos+6))}};
   begin();
 }
 const inside=(e,el,pad=10)=>{const r=el.getBoundingClientRect();return e.clientX>r.left-pad&&e.clientX<r.right+pad&&e.clientY>r.top-pad&&e.clientY<r.bottom+pad};
@@ -408,7 +411,7 @@ const join=w=>({title:"Join it",draw(m,done,first){
   }
   area.onpointerdown=e=>{if(!ok&&Math.abs(at(e.clientX)-pos)<.25){held=true;area.setPointerCapture(e.pointerId)}};
   area.onpointermove=e=>{if(held)to(at(e.clientX))};area.onpointerup=area.onpointercancel=()=>held=false;
-  knob.onkeydown=e=>{const d={ArrowRight:.1,ArrowLeft:-.1}[e.key];if(d){e.preventDefault();to(pos+d)}};
+  knob.onkeydown=e=>{const d={ArrowRight:.1,ArrowLeft:-.1}[e.key];if(d&&!ok){e.preventDefault();to(pos+d)}};
   to(0);ask(first,"i-join");
 }});
 const find=w=>({title:"Find it",draw(m,done,first){
@@ -610,6 +613,19 @@ const colour=(k,word)=>({title:"Colour it in",full:true,draw(m,done,first,go){
   cv.onpointermove=e=>{if(grab){ox=grab[2]+(e.clientX-grab[0])/scale;oy=grab[3]+(e.clientY-grab[1])/scale;place();return}if(!last||mode=="stamp")return;const l=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const x of l.length?l:[e]){const p=at(x);if(far||Math.hypot(p[0]-start[0],p[1]-start[1])>20/z)dab(p)}};
   cv.onpointerup=e=>{if(grab){grab=null;return}if(!last)return;if(mode=="stamp")press(at(e));else if(!far)fill(...start);last=null;fx(mode=="rub"?"soft":mode=="stamp"?"snap":"paint");keep();done()};
   cv.onpointercancel=()=>{grab=null;if(last&&!far)undo.pop();last=null;if(far)keep()};
+  // arrows move a pointer over the picture and Enter colours the shape under it. At the edge of the picture the arrow goes on to the tools.
+  const aim=document.createElement("i");aim.className="aim";sheet.append(aim);let ax=N/2,ay=M/2;
+  const aimAt=()=>{
+    aim.style.left=ax/N*100+"%";aim.style.top=ay/M*100+"%";aim.style.scale=1/z;aim.style.setProperty("--dot",ink);
+    if(z>1){const px=ax/N*sw*z,py=ay/M*sh*z,near=(o,p,s)=>Math.max(s*.2-p,Math.min(s*.8-p,o));ox=near(ox,px,pw);oy=near(oy,py,ph);place()}
+  };
+  cv.tabIndex=0;cv.onfocus=()=>{sheet.classList.toggle("aiming",cv.matches(":focus-visible"));aimAt()};cv.onblur=()=>sheet.classList.remove("aiming");
+  cv.onkeydown=e=>{
+    const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],q=N/(e.repeat?22:32)/z;
+    if(d){const nx=Math.max(N*.01,Math.min(N*.99,ax+d[0]*q)),ny=Math.max(M*.01,Math.min(M*.99,ay+d[1]*q));if(nx==ax&&ny==ay)return;e.preventDefault();sheet.classList.add("aiming");ax=nx;ay=ny;aimAt();return}
+    if(e.key!="Enter"&&e.key!=" "||e.repeat||!a.walls)return;
+    e.preventDefault();if(mode=="pan")mode="paint";snap();a.used=true;if(mode=="stamp")press([ax,ay]);else fill(ax,ay);fx(mode=="rub"?"soft":mode=="stamp"?"snap":"paint");keep();done();
+  };
   const use=c=>{ink=c;if(!recent.includes(c))recent=[c,...recent].slice(0,4);if(mode=="rub"||mode=="pan")mode="paint"};
   const chip=(c,n)=>`<button class="paint${c==ink&&mode!="rub"&&mode!="pan"?" on":""}" data-c="${c}" aria-label="${n}"><i style="background:${c}"></i></button>`,nameOf=c=>PAINT.find(x=>x[1]==c)[0];
   const mark1=k=>`<svg class="i" viewBox="0 0 100 100" aria-hidden="true"><path d="${STAMPS[k]}" fill="${ink}" stroke="#1f2a5a" stroke-width="4"/></svg>`;
@@ -659,14 +675,14 @@ const myName=()=>({title:"My name",draw(m,done,first){
   ask(first,"i-name");
 }});
 /* stickers of the pictures the child has found */
-/* My things: the flowers grown so far, and the pictures found for each sound */
+/* My scrapbook: the flowers grown so far, and the pictures found for each sound. It opens from Talk with Pip. */
+let leaveBook=null;const scrapbook=f=>{leaveBook=f;things()};
 function things(){
-  hush();goBack=home;redraw=null;dress("page");const list=SOUNDS.filter(c=>hunt(c).length>1&&(reached(c)||(save.found[c]||[]).length)),n=list.reduce((t,c)=>t+(save.found[c]||[]).length,0),grown=save.garden,can=readWords().length>2;
-  app.innerHTML=`<div class="top"><button class="round back" aria-label="Back">${I.back}</button><h1>My things</h1></div><div class="parent book">${shelf()}${treasures()}<div class="mygarden">${grown.map((w,i)=>`<button class="pot grown" data-w="${w}" aria-label="${w}, flower"><svg class="fl" viewBox="0 0 100 100" aria-hidden="true">${flower(PETALS[i%PETALS.length])}</svg><span class="lbl"><span class="word k${w.length>4?5:w.length>3?4:3}">${W(w)}</span></span></button>`).join("")}<button class="pot plant${can?"":" shut"}" aria-label="Grow a flower${can?"":", not open yet"}"><svg class="fl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="46" r="32" fill="#ffc93c"/><path d="M50 28V64M32 46H68" stroke="#1f2a5a" stroke-width="9" stroke-linecap="round"/></svg><span class="lbl"></span></button></div>${list.map(c=>`<div class="leaf"><button class="leafl" data-c="${c}" aria-label="Letters ${show(c)}">${L(show(c))}</button><div class="stickers">${hunt(c).map(x=>(save.found[c]||[]).includes(x)?`<button class="sticker" data-w="${x}" aria-label="${x}">${pic(x)}</button>`:'<i class="blank"></i>').join("")}</div></div>`).join("")}</div>`;
-  $$("[data-t]").forEach(b=>b.onclick=()=>b.classList.contains("shut")?(anim(b,"wig"),fx("soft")):start(b.dataset.t,things));$(".back").onclick=home;$$(".grown").forEach(b=>b.onclick=()=>{anim($(".fl",b),"hopper");play("w-"+b.dataset.w)});
-  $(".plant").onclick=()=>can?run([garden(readWords().slice(-9))],{exit:things,finish:()=>endScreen(things,false,"p-done")}):(anim($(".plant"),"wig"),fx("soft"));
+  hush();goBack=leaveBook;redraw=null;dress("page");const list=SOUNDS.filter(c=>hunt(c).length>1&&(reached(c)||(save.found[c]||[]).length)),grown=save.garden;
+  app.innerHTML=`<div class="top"><button class="round back" aria-label="Back">${I.back}</button><h1>My scrapbook</h1></div><div class="parent book">${treasures()}${grown.length?`<div class="mygarden">${grown.map((w,i)=>`<button class="pot grown" data-w="${w}" aria-label="${w}, flower"><svg class="fl" viewBox="0 0 100 100" aria-hidden="true">${flower(PETALS[i%PETALS.length])}</svg><span class="lbl"><span class="word k${w.length>4?5:w.length>3?4:3}">${W(w)}</span></span></button>`).join("")}</div>`:""}${list.map(c=>`<div class="leaf"><button class="leafl" data-c="${c}" aria-label="Letters ${show(c)}">${L(show(c))}</button><div class="stickers">${hunt(c).map(x=>(save.found[c]||[]).includes(x)?`<button class="sticker" data-w="${x}" aria-label="${x}">${pic(x)}</button>`:'<i class="blank"></i>').join("")}</div></div>`).join("")}</div>`;
+  $(".back").onclick=()=>leaveBook();$$(".grown").forEach(b=>b.onclick=()=>{anim($(".fl",b),"hopper");play("w-"+b.dataset.w)});
   $$(".sticker").forEach(b=>b.onclick=()=>play("w-"+b.dataset.w));$$(".leafl").forEach(b=>b.onclick=()=>{anim(b,"hopper");play("@"+b.dataset.c)});
-  if(n)play("i-book");else play("i-shelf");
+  play("i-book");
 }
 
 /* ---------- Play and Colour ---------- */
@@ -761,14 +777,16 @@ const letterJig=(c,i)=>({title:"Letter puzzle",draw(m,done,first){
   jigsaw(m,2,2,backdrop(i)+`<g transform="translate(${132-gw*k/2} ${132-(y0+h/2)*k}) scale(${k})" fill="none" stroke="${/^[aeiou]/.test(t)?"#d0342c":"#1f2a5a"}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="${st.join("")}"/></g>`,()=>{$(".bits",m).innerHTML=`<button class="white pword living" aria-label="Hear ${t}">${L(t)}</button>`;$(".pword",m).onclick=()=>play("@"+c);play("@"+c);done()});
   ask(first,"i-ljig");
 }});
-/* lead Pip through the paths to the picture that starts with the sound */
-const maze=c=>({title:"Finger maze",draw(m,done,first){
+/* lead Pip through the paths to the picture of an everyday word. The child hears the word, and also sees it when they know all its sounds. */
+const COMMON="cat dog cow duck fish bird bee horse sheep pig egg apple cake bread cheese ball book cup spoon bed chair hat sock shoe car bus train boat bike sun moon star rain tree house key clock hand foot nose baby bath shirt bag box kite".split(" ");
+const NEARLY=["bird duck","sock shoe foot","car bus","cake bread cheese"].map(l=>l.split(" ")),mixup=(a,b)=>alike(a,b)||NEARLY.some(l=>l.includes(a)&&l.includes(b)); // never side by side
+const maze=good=>({title:"Finger maze",draw(m,done,first){
   const C=5,R=4,Z=64,T=76,open=new Set(),key=(a,b)=>a<b?a+"-"+b:b+"-"+a,seen=new Set();
   (function dig(i){seen.add(i);const x=i%C,y=i/C|0;for(const j of mix([x?i-1:-1,x<C-1?i+1:-1,y?i-C:-1,y<R-1?i+C:-1]))if(j>=0&&!seen.has(j)){open.add(key(i,j));dig(j)}})(C*R-3);
-  const good=pickN(hunt(c),1)[0],bad=without(c,2,[good]),ends=mix([good,...bad]),door=[0,2,4]; // goals sit above these cells: 100, 102, 104
+  const ends=mix(mix(COMMON).reduce((o,w)=>o.length>2||o.some(x=>x==w||mixup(x,w))?o:[...o,w],[good])),door=[0,2,4]; // goals sit above these cells: 100, 102, 104
   door.forEach(x=>open.add(key(x,100+x)));
   const xy=i=>i>=100?[(i-100+.5)*Z,T/2]:[(i%C+.5)*Z,T+((i/C|0)+.5)*Z],line=[...open].map(e=>{const[a,b]=e.split("-").map(Number);return`M${xy(a).join(" ")}L${xy(b).join(" ")}`}).join("");
-  m.innerHTML=`<button class="white mcue" aria-label="Letters ${show(c)}, hear it again">${L(show(c))}</button><div class="maze"><svg viewBox="0 0 320 332" role="img" aria-label="Lead Pip along the paths"><rect y="70" width="320" height="262" rx="24" fill="#83c456"/><path d="${line}" fill="none" stroke="#5a9a36" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/><path d="${line}" fill="none" stroke="#f7dfa5" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/><g class="mpip"><svg x="-27" y="-33" width="54" height="54" viewBox="0 0 100 100">${P["pip-hop"]}</svg></g></svg>${ends.map((e,i)=>`<div class="white goal2" data-w="${e}" style="left:${door[i]*Z-6}px">${pic(e)}</div>`).join("")}</div>`;
+  m.innerHTML=`<button class="white mcue mword" aria-label="Hear the word again">${I.ear}${!save.sound||words().includes(good)?`<span class="word k${good.length>4?5:good.length>3?4:3}">${written(good).map(x=>L(x[0])).join("")}</span>`:""}</button><div class="maze still"><svg viewBox="0 0 320 332" role="img" tabindex="0" aria-label="Lead Pip along the paths"><rect y="70" width="320" height="262" rx="24" fill="#83c456"/><path d="${line}" fill="none" stroke="#5a9a36" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/><path d="${line}" fill="none" stroke="#f7dfa5" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/><g class="mpip"><svg x="-27" y="-33" width="54" height="54" viewBox="0 0 100 100">${P["pip-hop"]}</svg></g></svg>${ends.map((e,i)=>`<div class="white goal2" data-w="${e}" style="left:${door[i]*Z-6}px">${pic(e)}</div>`).join("")}</div>`;
   const svg=$(".maze svg",m),pip=$(".mpip",m);let at=C*R-3,held=false,won=false,hop=0;
   svg.dataset.open=[...open].join();svg.dataset.goal=door[ends.indexOf(good)];
   const near=i=>[...open].map(e=>e.split("-").map(Number)).filter(e=>e.includes(i)).map(e=>e[0]==i?e[1]:e[0]);
@@ -776,15 +794,21 @@ const maze=c=>({title:"Finger maze",draw(m,done,first){
   function go(i){ // walk up to 4 open cells towards the finger
     let q=[[at]],been=new Set([at]);
     while(q.length){const p=q.shift(),e=p.at(-1);if(e==i){for(const s of p.slice(1)){
-        if(s>=100){const g=$$(".goal2",m)[door.indexOf(s-100)],w=g.dataset.w;play("w-"+w);if(w!=good){anim(g,"wig");fx("soft");mark(c,false);held=false;return}
-          set(s);won=true;held=false;mark(c,true);g.classList.add("ok");burst(g,8);pip.firstChild.innerHTML=P["pip-cheer"];done();return}
+        if(s>=100){const g=$$(".goal2",m)[door.indexOf(s-100)],w=g.dataset.w;play("w-"+w);if(w!=good){anim(g,"wig");fx("soft");held=false;return}
+          set(s);won=true;held=false;g.classList.add("ok");burst(g,8);pip.firstChild.innerHTML=P["pip-cheer"];done();return}
         set(s)}return}
       if(p.length<5)near(e).forEach(x=>{if(!been.has(x)){been.add(x);q.push([...p,x])}})}
   }
   const point=e=>{const r=$(".maze",m).getBoundingClientRect(),x=(e.clientX-r.left)/scale,y=(e.clientY-r.top)/scale,cx=Math.max(0,Math.min(C-1,x/Z|0));if(y<T-6){if(cx%2==0)go(100+cx);return}const i=cx+C*Math.max(0,Math.min(R-1,(y-T)/Z|0));if(i!=at)go(i)};
   const box=$(".maze",m);
   box.onpointerdown=e=>{if(won){const g=e.target.closest(".goal2");if(g)play("w-"+g.dataset.w);return}held=true;box.setPointerCapture(e.pointerId);point(e)};box.onpointermove=e=>{if(held&&!won)point(e)};box.onpointerup=box.onpointercancel=()=>held=false;
-  set(at);$(".mcue",m).onclick=()=>play("@"+c);ask(first,"i-maze","@"+c);
+  // arrows: one step along the path. At the outer edge the arrow leaves the maze, so Back and the letter can be reached.
+  svg.onkeydown=e=>{
+    const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d||won)return;
+    const x=at%C+d[0],y=(at/C|0)+d[1],to=y<0?100+x:x+C*y;if(x<0||x>=C||y>=R||y<0&&!door.includes(x))return;
+    e.preventDefault();if(near(at).includes(to))go(to);else if(!e.repeat)fx("soft");
+  };
+  set(at);$(".mcue",m).onclick=()=>play("w-"+good);ask(first,"i-find","w-"+good);
 }});
 const GAMES=[
   {n:"Snap",i:()=>`<span class="two2">${L("s")}${L("s")}</span>`,ok:()=>letters().length>1,go:()=>[snapGame()]},
@@ -794,9 +818,9 @@ const GAMES=[
   {n:"Letter hugs",i:()=>pic("heart"),ok:()=>reached("caps"),go:()=>{const l=mix(CAPS);return[hugs(l.slice(0,3)),hugs(l.slice(3))]}},
   {n:"Picture puzzle",i:()=>pic("puzzle"),ok:()=>words().length>0,go:()=>{const l=fresher(words(),2);return[picJig(l[0],4),picJig(l[1]||l[0],6)]}},
   {n:"Letter puzzle",i:()=>L("s"),ok:()=>true,go:()=>fresher(letters(),2).map(letterJig)},
-  {n:"Finger maze",i:()=>pic("pip-hop"),ok:()=>true,go:()=>fresher(hunted(),2).map(maze)}];
+  {n:"Finger maze",i:()=>pic("pip-hop"),ok:()=>true,go:()=>{const l=words().filter(w=>COMMON.includes(w)),a=pickN(l,1);return mix([...a,...pickN(COMMON.filter(w=>!a.includes(w)),2-a.length)]).map(maze)}}];
 /* six big pictures at most on each page */
-const ROOMS=[["Letters",()=>L("a"),["Snap","Pairs","Bubbles","Feed the letter","Letter hugs","Finger maze"]],["Puzzles",()=>pic("puzzle"),["Picture puzzle","Letter puzzle","Odd one out","What comes next?","Two baskets","Word ladder"]],["Adventures",()=>pic(LIVE.games?"chest":"drum"),["Treasure hunt","You choose","Word sudoku","Listen well","Practise"]],["Pip's Town",()=>pic("train"),["Word train","Lily pad river","Read and do","Pip's cafe","Sound detective"]]];let room=0;
+const ROOMS=[["Letters",()=>L("a"),["Snap","Pairs","Bubbles","Feed the letter","Letter hugs","Finger maze"]],["Puzzles",()=>pic("puzzle"),["Picture puzzle","Letter puzzle","Odd one out","What comes next?","Two baskets","Word ladder"]],["Adventures",()=>pic(LIVE.games?"chest":"drum"),["Treasure hunt","You choose","Word sudoku","Listen well","Practise"]],["Pip's Town",()=>pic("train"),["Word train","Lily pad river","Read and do","Pip's cafe","Sound detective","Talk with Pip"]]];let room=0;
 const MOREGAMES=()=>[
   ...(LIVE.games?NEWGAMES:[]),...TOWNGAMES,
   {n:"Listen well",i:()=>`<span class="ear2">${I.ear}</span>`,ok:()=>earPairs().length>2,go:()=>[ear(fresher(earPairs(),4))]},
@@ -1055,7 +1079,6 @@ const freshScreens=x=>{const ws=x.ws,cards=ws.length>6?[ws.slice(0,6),ws.slice(6
 const TALE={};STORIES.filter(s=>LIVE.stories=="all"||LIVE.stories.includes(s.id)).forEach(s=>{TALE[s.id]=s;ISLANDS[s.land-1].stops.push(s.id);STOPS.push(s.id);NAMES[s.id]="story"});
 STOPS.splice(0,STOPS.length,...ISLANDS.flatMap(l=>l.stops));
 const taleScreens=s=>[...s.pages.map((_,i)=>tale(s,i)),quiz(s)];
-const shelf=()=>`<div class="shelf">${Object.values(TALE).map(s=>`<button class="white bookc${reached(s.id)?"":" shut"}" data-t="${s.id}" aria-label="Story: ${s.title}${reached(s.id)?"":", not open yet"}">${scenery(s.pages[0][1],s.land,s.id)}<span>${s.title}</span>${save.done.includes(s.id)?pic("star","badge"):""}</button>`).join("")}</div>`;
 /* what the big yellow button does now */
 function yellow(){
   if(save.open)return{k:"today",say:"Today's 5 minutes",art:pic("cat"),go:tenCards};
@@ -1200,6 +1223,8 @@ const NEWGAMES=[
 
 /* Pip's Town: five games in town.js, which use these helpers */
 const TOWNGAMES=window.TOWN({app,P,$,$$,I,L,W,pic,units,WORD,READ,AT,FAM,HEARD,SOUNDS,VAGUE,uniq,mix,pickN,apart,alike,anim,burst,calm,fx,play,playThen,ask,mark,draggable,inside,local,fresher,words,readWords,famWords,readable,letters,reached,sightOpen,show,saysOf,without,isKnownPic,save:()=>save,redraw:f=>redraw=f});
+/* the sixth place: Talk with Pip, in talk.js. It also has its own door at home. */
+const TALKS=window.TALK({app,P,I,pic,play,scrapbook,clipOf,mix,scenery,STORIES,readStory:s=>reached(s.id),glyph,shape,passed,anim,fx,dress,endScreen,playroom,hush,store,save:()=>save,scale:()=>scale,back:f=>{goBack=f;redraw=null}});TOWNGAMES.push(TALKS);
 
 /* ---------- Home and the path ---------- */
 let greeted=false,hopFrom=null;
@@ -1209,10 +1234,10 @@ const paintSky=i=>{const r=document.documentElement.style;r.setProperty("--sky",
 const SPK=()=>'<svg class="i" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18V30H15L26 40V8L15 18Z" fill="#1f2a5a"/><path d="M32 17Q38 24 32 31M37 11Q48 24 37 37" fill="none" stroke="#1f2a5a" stroke-width="4" stroke-linecap="round"/></svg>';
 const badge=s=>FRESH[s]?pic(FRESH[s].ws.find(w=>P[w])||"book"):STOP[s]?L(STOP[s].g):FIRST.includes(s)?L(s):s=="garden"?`<svg class="p" viewBox="0 0 100 100" aria-hidden="true">${flower("#e2576b")}</svg>`:s=="caps"?`<span class="caps2">${L("A")}${L("a")}</span>`:pic({games:"games",read:"book",at:"cat",story:"book"}[s]||(s[0]=="g"?"games":"book"));
 const called=s=>NAMES[s]||"Letters "+(STOP[s]?STOP[s].show:s);
-/* home: one big button for the next lesson, and four doors */
+/* home: one big button for the next lesson, and four doors; the bright one is Talk with Pip */
 function home(){
   hush();goBack=null;redraw=null;dress("page");const now=nowStop(),next=now||mix(STOPS)[0],y=yellow();paintSky(landOf(next));
-  const doors=[["learn","Learn",`<svg class="p" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 84Q86 80 62 52T78 18" fill="none" stroke="#e5b964" stroke-width="13" stroke-linecap="round"/><circle cx="20" cy="82" r="14" fill="#4fb457"/><circle cx="66" cy="55" r="14" fill="#4a90e2"/><circle cx="78" cy="18" r="14" fill="#d0342c"/></svg>`,path],["play","Play",pic("play"),()=>{playroom();play("i-play")}],["hue","Colour",pic("palette"),()=>{gallery();play("i-pick")}],["mine","My things",pic("book"),things]];
+  const doors=[["learn","Learn",`<svg class="p" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 84Q86 80 62 52T78 18" fill="none" stroke="#e5b964" stroke-width="13" stroke-linecap="round"/><circle cx="20" cy="82" r="14" fill="#4fb457"/><circle cx="66" cy="55" r="14" fill="#4a90e2"/><circle cx="78" cy="18" r="14" fill="#d0342c"/></svg>`,path],["play","Play",pic("play"),()=>{playroom();play("i-play")}],["hue","Colour",pic("palette"),()=>{gallery();play("i-pick")}],["chat","Talk with Pip",TALKS.i(),()=>TALKS.open(home)]];
   app.innerHTML=`<div class="view" aria-hidden="true"><i class="puff a"></i><svg class="hills" viewBox="0 0 360 200" preserveAspectRatio="none"><path d="M0 70Q90 10 190 62T360 40V200H0Z" opacity=".5"/><path d="M0 120Q110 70 200 112T360 96V200H0Z"/></svg></div><div class="front"><div class="lead"><button class="carry" data-k="${y?y.k:"next"}" aria-label="${y?y.say:(now?"Carry on":"Play again")+": "+called(next)}">${y?y.art:badge(next)}<span class="arrow">${I.next}</span></button><button class="pathpip" aria-label="Pip">${pic("pip-sit")}</button></div><div class="doors">${doors.map(([k,n,i])=>`<button class="white door ${k}" aria-label="${n}">${i}<span>${n}</span></button>`).join("")}</div></div><button class="hold"><i></i><span>Parents: hold for 3 seconds</span></button><a class="sitelink site-app" href="android.html">Android app</a><a class="sitelink site-about" href="about.html">About</a>`;
   $(".carry").onclick=y?y.go:()=>start(next,home);doors.forEach(([k,,,go])=>$("."+k).onclick=go);
   const pip=$(".pathpip");pip.onclick=()=>{pip.innerHTML=pic("pip-cheer");anim(pip,"hopper");fx("hop");play("pip-hello")};
@@ -1270,7 +1295,7 @@ ${list.map(([c,,a,b])=>`<div class="r">${L(show(c))}<div><b>${a}</b>${recorded[c
 <p class="note space">Colouring space used: ${Math.min(100,Math.round(artSize()/ROOM*100))}%.${unsaved()?" "+fullNote():""}</p><div class="reset"><button class="line ask">Clear all stars, stickers, paintings and notes</button></div>
 <div class="note">Everything, including the name, is saved only on this device.</div>
 <div class="note"><b>Feedback.</b> Something not working, or an idea to share? <a href="feedback.html">Send feedback</a>.</div>
-<div class="note"><b>Credits.</b> Letter sounds: cut from recordings by Vealhurl on Wikimedia Commons (Lingua Libre). Each was cut, faded and volume-matched. Licences: CC BY-SA 4.0 (the cut clips are shared under it too), CC BY 4.0 and CC0; see creativecommons.org/licenses. The words and links are on the <a href="credits.html">Credits page</a>. The spoken voices are made by AI, not recorded from a person. Sentences: Chatterbox by Resemble AI (MIT). Single words and short phrases: Kokoro (Apache 2.0).</div></div>`;
+<div class="note"><b>Credits.</b> Letter sounds: cut from recordings by Vealhurl on Wikimedia Commons (Lingua Libre). Each was cut, faded and volume-matched. Licences: CC BY-SA 4.0 (the cut clips are shared under it too), CC BY 4.0 and CC0; see creativecommons.org/licenses. The words and links are on the <a href="credits.html">Credits page</a>. The spoken voices are made by AI, not recorded from a person. Sentences: Chatterbox by Resemble AI (MIT). Single words and short phrases: Kokoro (Apache 2.0). Talk with Pip: Qwen3-TTS by the Qwen team (Apache 2.0).</div></div>`;
   $(".back").onclick=home;
   $(".open").onclick=()=>{save.open=!save.open;store();$(".open b").textContent=save.open?"on":"off";$(".open").setAttribute("aria-pressed",save.open)};
   const flip=(q,k)=>$(q).onclick=()=>{save[k]=!save[k];store();if(!save.sound)hush();$(q+" b").textContent=save[k]?"on":"off";$(q).setAttribute("aria-pressed",save[k])};flip(".sw1","sound");flip(".sw2","fx");

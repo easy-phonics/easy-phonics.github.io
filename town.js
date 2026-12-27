@@ -57,12 +57,12 @@ const train=set=>({title:"Word train",cls:"town",draw(m,done,first){
     let stop=$$(".stn",m).find(b=>b.dataset.w==w);const extra=!stop;
     fx("grow");const off=await glide(big,[{transform:"none"},{transform:"translateX(-10px)",offset:.15},{transform:`translateX(${st.clientWidth}px)`}],1100,"ease-in");if(!st.isConnected)return;
     if(extra){st.insertAdjacentHTML("beforeend",at(`<div class="white stn surprise">${P[w]?pic(w):label(w)}</div>`,[50,22],[50,21],"fore"));stop=$(".surprise",m)}
-    const to=stop.closest(".at").offsetLeft-mini.offsetWidth/2,w0=-mini.offsetWidth-10;mini.style.visibility="visible";
+    const to=stop.closest(".at").offsetLeft-mini.offsetWidth/2,w0=-mini.offsetWidth-70;mini.style.visibility="visible";
     const come=await glide(mini,[{transform:`translateX(${w0}px)`},{transform:`translateX(${to}px)`}],1300,"ease-out");if(!st.isConnected)return;
     anim(stop,"hopper");burst(stop,extra?5:8);fx(extra?"snap":"star");play("w-"+w);
     if(!extra){been.add(w);stop.classList.add("ok")}
     await wait(1100);if(!st.isConnected)return;
-    const go=await glide(mini,[{transform:`translateX(${to}px)`},{transform:`translateX(${st.clientWidth+20}px)`}],700,"ease-in");mini.style.visibility="";[come,go].forEach(a=>a.cancel());
+    const go=await glide(mini,[{transform:`translateX(${to}px)`},{transform:`translateX(${st.clientWidth+70}px)`}],700,"ease-in");mini.style.visibility="";[come,go].forEach(a=>a.cancel());
     if(!st.isConnected)return;if(extra)stop.closest(".at").remove();
     empty();const back=await glide(big,[{transform:`translateX(${-st.clientWidth}px)`},{transform:"none"}],900,"ease-out");[off,back].forEach(a=>a.cancel());
     if(been.size==ws.length)done();
