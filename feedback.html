@@ -23,6 +23,7 @@ li{background:#fff;border-radius:14px;padding:10px 14px;font-size:15px}li b{font
 .pip{display:block;margin:12px 0 0;border-radius:28px}
 ol{padding-left:24px}ol li{background:none;padding:4px;font-size:17px}
 .family{display:block;width:100%;max-width:480px;height:auto;border-radius:24px;margin:8px 0}
+.form{display:block;width:100%;height:1300px;border:0;border-radius:20px;background:#fff;margin:16px 0}
 </style>
 </head>
 <body>
@@ -30,12 +31,15 @@ ol{padding-left:24px}ol li{background:none;padding:4px;font-size:17px}
 <p><a class="back" href="./">&larr; Back to the game</a></p>
 <img class="pip" src="icons/apple-touch-icon.png" width="120" height="120" alt="Pip the frog">
 <h1>Send feedback</h1>
-<p><b>This page is for grown-ups.</b> Tell us what your child enjoys, what is not working, or what you would like to see next.</p>
-<p><a class="back big" href="https://docs.google.com/forms/d/e/1FAIpQLScMFAeh-WkIf6yOBeMGpTA89L_RdPb1MTlLls6NBlbkee_RhQ/viewform" rel="noopener">Open the feedback form</a></p>
-<p>The form opens on Google Forms, so you need the internet, and Google's privacy policy applies there.</p>
+<p><b>This page is for grown-ups.</b> Tell us what your child enjoys, what is not working, or what you would like to see next. Write in the boxes below, then press Submit.</p>
+<p>If something is broken, it helps to say which game or page it was, and which phone, tablet or computer you use.</p>
 <p>Please do not include your child's name, age, photo or other details about them.</p>
-<h2>Reporting a problem?</h2>
-<p>It helps to say which game or page it was, what happened, and which phone, tablet or computer you use.</p>
+<iframe class="form" src="https://docs.google.com/forms/d/e/1FAIpQLScMFAeh-WkIf6yOBeMGpTA89L_RdPb1MTlLls6NBlbkee_RhQ/viewform?embedded=true&amp;hl=en-GB" title="Feedback form"></iframe>
+<p>The boxes need the internet. Your answers are sent through Google Forms, so Google's privacy policy applies to them.</p>
 </main>
+<script>
+/* after Submit, bring the thank-you message into view */
+var f=document.querySelector(".form"),n=0;f.onload=function(){if(n++)f.scrollIntoView()};
+</script>
 </body>
 </html>
