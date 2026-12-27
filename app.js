@@ -1269,6 +1269,7 @@ ${list.map(([c,,a,b])=>`<div class="r">${L(show(c))}<div><b>${a}</b>${recorded[c
 <button class="line open" aria-pressed="${save.open}">Open every lesson: <b>${save.open?"on":"off"}</b></button><div class="note">With this on, the yellow button shows all ten days of word families at once.</div>
 <p class="note space">Colouring space used: ${Math.min(100,Math.round(artSize()/ROOM*100))}%.${unsaved()?" "+fullNote():""}</p><div class="reset"><button class="line ask">Clear all stars, stickers, paintings and notes</button></div>
 <div class="note">Everything, including the name, is saved only on this device.</div>
+<div class="note"><b>Feedback.</b> Something not working, or an idea to share? <a href="feedback.html">Send feedback</a>.</div>
 <div class="note"><b>Credits.</b> Letter sounds: cut from recordings by Vealhurl on Wikimedia Commons (Lingua Libre). Each was cut, faded and volume-matched. Licences: CC BY-SA 4.0 (the cut clips are shared under it too), CC BY 4.0 and CC0; see creativecommons.org/licenses. The words and links are on the <a href="credits.html">Credits page</a>. The spoken voices are made by AI, not recorded from a person. Sentences: Chatterbox by Resemble AI (MIT). Single words and short phrases: Kokoro (Apache 2.0).</div></div>`;
   $(".back").onclick=home;
   $(".open").onclick=()=>{save.open=!save.open;store();$(".open b").textContent=save.open?"on":"off";$(".open").setAttribute("aria-pressed",save.open)};
